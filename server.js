@@ -1,233 +1,243 @@
+"use strict";
 const express = require("express");
 const http = require("http");
 const { Server } = require("socket.io");
 const crypto = require("crypto");
+const path = require("path");
+const { modes, isMode, shuffle, nextCard, dealHands, canVote } = require("./decks");
 
-const app = express();
-const server = http.createServer(app);
-const io = new Server(server);
-const PORT = process.env.PORT || 3000;
+function createGameServer() {
+  const app = express();
+  const server = http.createServer(app);
+  const io = new Server(server);
+  const rooms = new Map();
+  app.use(express.static(path.join(__dirname, "public")));
 
-app.use(express.static("public"));
-
-const rooms = new Map();
-const hands = [
-  [
-    "Een date die eindigt met: ‘ik bel je’ en een blokkade.",
-    "Een kater die zelfs Google Calendar niet kan verklaren.",
-    "Een veel te dure fles wijn om indruk te maken.",
-    "Een ex die ineens ‘hey stranger’ appt.",
-    "Een gênante fetisj die per ongeluk in de familieapp belandt.",
-    "Een trio waar alleen de planning soepel verliep.",
-    "Een dronken karaokeversie van ‘Total Eclipse of the Heart’.",
-    "Een bed vol kruimels en twijfelachtige keuzes.",
-    "Een seksspeeltje met meer batterijen dan mijn afstandsbediening.",
-    "Een openingszin die direct een straatverbod verdient.",
-    "Een soa-test als romantisch cadeau.",
-    "Een slippertje met de slechtste timing ooit.",
-    "Een naaktfoto die naar de verkeerde groepsapp gaat.",
-    "Een buurman die nét iets te enthousiast meeluistert.",
-    "Een datingprofiel met ‘ik hou niet van drama’.",
-    "Een weekendje weg dat eindigt bij de huisartsenpost.",
-    "Een striptease met de motoriek van een kapotte printer.",
-    "Een pornofilmtitel die verdacht veel op mijn leven lijkt.",
-    "Een dronken speech over mijn emotionele beschikbaarheid.",
-    "Een Airbnb met een camera die er niet hoort te zijn.",
-    "Een flirtpoging met de charme van een natte vaatdoek.",
-    "Een romantisch diner met voedselvergiftiging als dessert.",
-    "Een onverwachte rekening na een ‘gratis’ date.",
-    "Een appje van mijn moeder precies op het verkeerde moment.",
-    "Een vrijgezellenfeest dat juridisch advies nodig heeft.",
-    "Een seksspeeltje dat klinkt alsof het opstijgt.",
-    "Een ongemakkelijke stilte na de vraag: ‘was het lekker?’.",
-    "Een slippertje met iemand uit de managementlaag.",
-    "Een fles tequila en een gebrek aan zelfrespect.",
-    "Een hotelkamer met dunne muren en luidruchtige buren.",
-    "Een bijzonder creatieve smoes om niet te hoeven blijven slapen.",
-    "Een morning-after ontbijt met spijt en koude friet.",
-    "Een date die ‘spiritueel’ blijkt te betekenen: geen baan.",
-    "Een pornofilmplot met een nog slechter script dan dit spel.",
-    "Een dronken voicemail die ik nooit meer kan terugluisteren.",
-    "Een ongemakkelijke ontdekking in de nachtkastla.",
-    "Een flirt met iemand die ‘crypto’ als persoonlijkheid heeft.",
-    "Een veel te expliciete voice memo.",
-    "Een weekend zonder grenzen, behalve het budget.",
-    "Een romantische verrassing van de belastingdienst.",
-    "Een groepschat die beter nooit had bestaan.",
-    "Een partner die ‘we moeten praten’ zegt tijdens het ontbijt.",
-    "Een wel heel enthousiaste massage aan huis.",
-    "Een date met iemand die zijn moeder laat kiezen wat hij aantrekt.",
-    "Een afterparty waar zelfs de planten zich voor schamen.",
-    "Een gewaagde outfit die vooral de buren wakker houdt.",
-    "Een liefdesbrief geschreven onder invloed van drie espresso martini’s.",
-    "Een ongemakkelijke ontdekking in de zoekgeschiedenis.",
-    "Een bedankje na de seks dat klinkt als een klantenenquête.",
-    "Een romantische avond met een lege condoomautomaat."
-  ],
-  [
-    "Wat je absoluut niet op je datingprofiel moet zetten.",
-    "De slechtste reden om iemand mee naar huis te nemen.",
-    "Wat mijn buren vannacht waarschijnlijk hebben gehoord.",
-    "Het geheime ingrediënt van een rampzalige date.",
-    "Wat je nooit tegen je schoonouders moet zeggen na drie glazen wijn.",
-    "De reden dat ik uit de groepsapp ben gezet.",
-    "Wat er écht gebeurde tijdens dat vrijgezellenweekend.",
-    "Mijn meest twijfelachtige talent in bed is…",
-    "Wat de dokter liever niet op een maandag hoort.",
-    "De slechtste manier om een romantische avond te beginnen.",
-    "Wat je vindt naast mijn bed en liever niet wilt aanraken.",
-    "De officiële slogan van een dubieuze datingapp.",
-    "Wat ik bedoel als ik zeg: ‘ik ben zo terug’.",
-    "De reden dat mijn ex nog steeds boos is.",
-    "Wat absoluut niet thuishoort in een hotelreview.",
-    "Het meest ongemakkelijke cadeau voor Valentijnsdag.",
-    "Wat je beter niet kunt googelen tijdens een familiediner.",
-    "De slechtste openingszin aller tijden.",
-    "Wat mijn therapeut op mijn dossier heeft geschreven.",
-    "De reden dat de buren de politie belden.",
-    "Wat ik na middernacht nooit meer moet bestellen.",
-    "Het nieuwe televisieprogramma waar niemand om vroeg.",
-    "Wat je niet wilt horen tijdens een romantische massage.",
-    "De grootste rode vlag op een eerste date.",
-    "Mijn persoonlijke definitie van ‘een avond om nooit te vergeten’.",
-    "Wat ik per ongeluk naar mijn baas stuurde.",
-    "Het enige dat nog ontbrak aan deze toch al rampzalige avond.",
-    "Wat er gebeurt als je ‘nog eentje dan’ zegt.",
-    "De slechtste manier om te vragen of iemand single is.",
-    "Wat absoluut niet in de minibar thuishoort.",
-    "Mijn geheim voor een succesvolle one-nightstand is…",
-    "De reden dat ik nooit meer truth or dare speel.",
-    "Wat je niet moet roepen in een stil restaurant.",
-    "De meest verdachte reden om je telefoon op vliegtuigstand te zetten.",
-    "Wat mijn vrienden nooit over mij hadden mogen ontdekken.",
-    "Het motto van een club waar je niet met je ouders naartoe gaat.",
-    "Wat je krijgt als je lust, alcohol en slechte beslissingen combineert.",
-    "De meest ongemakkelijke zin om naakt te zeggen.",
-    "Wat mijn zoekgeschiedenis over mij verraadt.",
-    "De reden dat ik voortaan mijn eigen taxi bestel."
-  ]
-];
-
-const pick = arr => arr[Math.floor(Math.random() * arr.length)];
-const code = () => crypto.randomBytes(3).toString("hex").toUpperCase();
-function publicRoom(room, viewerId) {
-  return {
-    code: room.code, hostId: room.hostId, phase: room.phase, round: room.round,
-    prompt: room.prompt, players: [...room.players.values()].map(p => ({
-      id: p.id, name: p.name, score: p.score, isHost: p.id === room.hostId
-    })),
-    submissions: ["voting", "result"].includes(room.phase) ? room.submissions.map(s => ({ id: s.id, text: s.text, isOwn: s.playerId === viewerId })) : [],
-    submittedPlayerIds: room.submissions.map(s => s.playerId),
-    votedPlayerIds: [...room.votes.keys()],
-    voteCounts: room.phase === "result" ? Object.fromEntries(room.submissions.map(s => [s.id, [...room.votes.values()].filter(id => id === s.id).length])) : {},
-    winnerIds: room.winnerIds || []
-  };
-}
-function emitRoom(room) { for (const player of room.players.values()) io.to(player.id).emit("room:update", publicRoom(room, player.id)); }
-function deal(room, player) {
-  player.hand = Array.from({length: 7}, () => pick(hands[0]));
-}
-function startRound(room) {
-  room.phase = "playing";
-  room.round += 1;
-  room.prompt = pick(hands[1]);
-  room.submissions = [];
-  room.winnerIds = [];
-  room.votes = new Map();
-  room.players.forEach(p => { deal(room, p); io.to(p.id).emit("hand:update", p.hand); });
-  emitRoom(room);
-}
-
-io.on("connection", socket => {
-  socket.on("room:create", ({name}, cb) => {
-    const clean = String(name || "").trim().slice(0, 18);
-    if (!clean) return cb?.({error: "Vul eerst je naam in."});
-    let roomCode;
-    do { roomCode = code(); } while (rooms.has(roomCode));
-    const room = {code: roomCode, hostId: socket.id, phase: "lobby", round: 0, prompt: "", players: new Map(), submissions: [], votes: new Map(), winnerIds: []};
-    room.players.set(socket.id, {id: socket.id, name: clean, score: 0, hand: []});
-    rooms.set(roomCode, room);
-    socket.join(roomCode);
-    cb?.({code: roomCode});
-    emitRoom(room);
-  });
-
-  socket.on("room:join", ({code: raw, name}, cb) => {
-    const roomCode = String(raw || "").trim().toUpperCase();
-    const clean = String(name || "").trim().slice(0, 18);
-    const room = rooms.get(roomCode);
-    if (!clean) return cb?.({error: "Vul eerst je naam in."});
-    if (!room) return cb?.({error: "Deze lobbycode bestaat niet (meer)."});
-    if (room.phase !== "lobby") return cb?.({error: "Deze ronde is al begonnen. Vraag de host om een nieuwe lobby."});
-    if (room.players.size >= 12) return cb?.({error: "Deze lobby zit vol (maximaal 12 spelers)."});
-    if ([...room.players.values()].some(p => p.name.toLowerCase() === clean.toLowerCase())) return cb?.({error: "Deze naam wordt al gebruikt."});
-    room.players.set(socket.id, {id: socket.id, name: clean, score: 0, hand: []});
-    socket.join(roomCode);
-    cb?.({code: roomCode});
-    emitRoom(room);
-  });
-
-  socket.on("game:start", () => {
-    const room = [...rooms.values()].find(r => r.players.has(socket.id));
-    if (!room || room.hostId !== socket.id) return;
-    if (room.players.size < 2) return socket.emit("notice", "Je hebt minimaal 2 spelers nodig.");
-    startRound(room);
-  });
-
-  socket.on("card:play", ({card}) => {
-    const room = [...rooms.values()].find(r => r.players.has(socket.id));
-    if (!room || room.phase !== "playing") return;
-    const player = room.players.get(socket.id);
-    if (room.submissions.some(s => s.playerId === socket.id)) return;
-    if (!player.hand.includes(card)) return;
-    player.hand = player.hand.filter(c => c !== card);
-    room.submissions.push({id: crypto.randomUUID(), playerId: socket.id, text: String(card).slice(0, 120)});
-    socket.emit("hand:update", player.hand);
-    if (room.submissions.length === room.players.size) {
-      room.phase = "voting";
-      room.votes = new Map();
+  const makeCode = () => crypto.randomBytes(3).toString("hex").toUpperCase();
+  const playerName = name => String(name || "").trim().slice(0, 18);
+  const notice = (socket, message) => socket.emit("notice", message);
+  function roomFor(socket) {
+    return rooms.get(socket.data.roomCode);
+  }
+  function publicRoom(room, viewerId) {
+    return {
+      code: room.code, hostId: room.hostId, mode: room.mode,
+      phase: room.phase, round: room.round,
+      prompt: room.prompt, categoryLabel: room.categoryLabel,
+      allowSelfVote: room.players.size === 2,
+      activePlayerId: room.activePlayerId, dareOutcome: room.dareOutcome,
+      players: [...room.players.values()].map(p => ({
+        id: p.id, name: p.name, score: p.score, isHost: p.id === room.hostId
+      })),
+      submissions: ["voting", "result"].includes(room.phase)
+        ? room.submissions.map(s => ({id: s.id, text: s.text, isOwn: s.playerId === viewerId})) : [],
+      submittedPlayerIds: room.submissions.map(s => s.playerId),
+      votedPlayerIds: [...room.votes.keys()],
+      voteCounts: room.phase === "result"
+        ? Object.fromEntries(room.submissions.map(s => [s.id, [...room.votes.values()].filter(id => id === s.id).length])) : {},
+      winnerIds: room.winnerIds
+    };
+  }
+  function emitRoom(room) {
+    for (const player of room.players.values()) io.to(player.id).emit("room:update", publicRoom(room, player.id));
+  }
+  function resetGame(room) {
+    Object.assign(room, {
+      phase: "lobby", round: 0, prompt: "", categoryLabel: "", deck: [],
+      submissions: [], votes: new Map(), winnerIds: [], activePlayerId: null,
+      dareOutcome: null, turnQueue: []
+    });
+    for (const player of room.players.values()) {
+      player.score = 0;
+      player.hand = [];
+      io.to(player.id).emit("hand:update", []);
+    }
+  }
+  function startRound(room) {
+    room.round++;
+    const card = nextCard(room);
+    room.prompt = card.text;
+    room.submissions = [];
+    room.winnerIds = [];
+    room.votes = new Map();
+    room.dareOutcome = null;
+    if (room.mode === "classic") {
+      room.phase = "playing";
+      room.categoryLabel = card.label;
+      dealHands(room, card.category);
+      // Handen apart naar de eigenaar; nooit naar andere spelers sturen.
+      for (const p of room.players.values()) io.to(p.id).emit("hand:update", p.hand);
+    } else {
+      room.categoryLabel = "";
+      room.phase = "dare";
+      room.turnQueue = room.turnQueue.filter(id => room.players.has(id));
+      if (!room.turnQueue.length) room.turnQueue = [...room.players.keys()];
+      room.activePlayerId = room.turnQueue.shift();
+      room.turnQueue.push(room.activePlayerId);
     }
     emitRoom(room);
-  });
-
-  socket.on("game:vote", ({submissionId}) => {
-    const room = [...rooms.values()].find(r => r.players.has(socket.id));
-    if (!room || room.phase !== "voting") return;
-    if (room.votes.has(socket.id)) return;
-    const chosen = room.submissions.find(s => s.id === submissionId);
-    if (!chosen || chosen.playerId === socket.id) return;
-    room.votes.set(socket.id, submissionId);
-    if (room.votes.size === room.players.size) {
-      const counts = new Map(room.submissions.map(s => [s.id, 0]));
-      for (const id of room.votes.values()) counts.set(id, (counts.get(id) || 0) + 1);
-      const high = Math.max(...counts.values());
-      room.winnerIds = room.submissions.filter(s => counts.get(s.id) === high).map(s => s.playerId);
-      room.winnerIds.forEach(id => { const player = room.players.get(id); if (player) player.score += 1; });
-      room.phase = "result";
+  }
+  function beginVoting(room) {
+    room.phase = "voting";
+    room.submissions = shuffle(room.submissions);
+    room.votes = new Map();
+  }
+  function finishVotingIfReady(room) {
+    if (room.phase !== "voting" || room.votes.size !== room.players.size) return;
+    const counts = new Map(room.submissions.map(s => [s.id, 0]));
+    for (const id of room.votes.values()) counts.set(id, (counts.get(id) || 0) + 1);
+    const high = Math.max(...counts.values());
+    room.winnerIds = room.submissions.filter(s => counts.get(s.id) === high).map(s => s.playerId);
+    for (const id of room.winnerIds) {
+      const player = room.players.get(id);
+      if (player) player.score++;
+    }
+    room.phase = "result";
+  }
+  function removePlayer(socket) {
+    const room = roomFor(socket);
+    if (!room) return;
+    socket.leave(room.code);
+    delete socket.data.roomCode;
+    room.players.delete(socket.id);
+    if (!room.players.size) {
+      rooms.delete(room.code);
+      return;
+    }
+    if (room.hostId === socket.id) room.hostId = room.players.keys().next().value;
+    if (room.players.size < modes[room.mode].minimum && room.phase !== "lobby") {
+      resetGame(room);
+      emitRoom(room);
+      return;
+    }
+    room.turnQueue = room.turnQueue.filter(id => id !== socket.id);
+    if (room.mode !== "classic") {
+      if (room.activePlayerId === socket.id && (room.phase === "dare" || room.phase === "dareResult")) {
+        startRound(room);
+        return;
+      }
+    } else if (room.phase === "playing" || room.phase === "voting") {
+      room.submissions = room.submissions.filter(s => s.playerId !== socket.id);
+      room.votes.delete(socket.id);
+      const remainingIds = new Set(room.submissions.map(s => s.id));
+      for (const [voter, submissionId] of room.votes) {
+        if (!remainingIds.has(submissionId)) room.votes.delete(voter);
+      }
+      if (room.phase === "playing" && room.submissions.length === room.players.size) beginVoting(room);
+      finishVotingIfReady(room);
     }
     emitRoom(room);
-  });
+  }
 
-  socket.on("game:next", () => {
-    const room = [...rooms.values()].find(r => r.players.has(socket.id));
-    if (!room || room.hostId !== socket.id || room.phase !== "result") return;
-    startRound(room);
-  });
+  io.on("connection", socket => {
+    socket.on("room:create", (data, cb) => {
+      const { name, mode = "classic", ageConfirmed } = data || {};
+      const clean = playerName(name);
+      if (!clean) return cb?.({error: "Vul eerst je naam in."});
+      if (ageConfirmed !== true) return cb?.({error: "Bevestig eerst dat je 18+ bent."});
+      if (!isMode(mode)) return cb?.({error: "Kies een geldig kaartspel."});
+      if (roomFor(socket)) return cb?.({error: "Je zit al in een lobby."});
+      let code;
+      do { code = makeCode(); } while (rooms.has(code));
+      const room = {code, mode, hostId: socket.id, players: new Map()};
+      resetGame(room);
+      room.players.set(socket.id, {id: socket.id, name: clean, score: 0, hand: []});
+      rooms.set(code, room);
+      socket.join(code);
+      socket.data.roomCode = code;
+      cb?.({code});
+      emitRoom(room);
+    });
 
-  socket.on("disconnect", () => {
-    for (const [roomCode, room] of rooms) {
-      if (!room.players.has(socket.id)) continue;
-      room.players.delete(socket.id);
-      if (room.players.size === 0) rooms.delete(roomCode);
-      else {
-        if (room.hostId === socket.id) room.hostId = room.players.keys().next().value;
-        room.votes.delete(socket.id);
-        room.submissions = room.submissions.filter(s => s.playerId !== socket.id);
-        if (room.phase !== "lobby" && room.players.size < 2) room.phase = "lobby";
+    socket.on("room:join", (data, cb) => {
+      const {code: raw, name, ageConfirmed} = data || {};
+      const code = String(raw || "").trim().toUpperCase();
+      const clean = playerName(name);
+      const room = rooms.get(code);
+      if (!clean) return cb?.({error: "Vul eerst je naam in."});
+      if (ageConfirmed !== true) return cb?.({error: "Bevestig eerst dat je 18+ bent."});
+      if (roomFor(socket)) return cb?.({error: "Je zit al in een lobby."});
+      if (!room) return cb?.({error: "Deze lobbycode bestaat niet (meer)."});
+      if (room.phase !== "lobby") return cb?.({error: "Het spel is al begonnen. Vraag de host om terug te gaan naar de lobby."});
+      if (room.players.size >= 12) return cb?.({error: "Deze lobby zit vol (maximaal 12 spelers)."});
+      if ([...room.players.values()].some(p => p.name.toLowerCase() === clean.toLowerCase())) return cb?.({error: "Deze naam wordt al gebruikt."});
+      room.players.set(socket.id, {id: socket.id, name: clean, score: 0, hand: []});
+      socket.join(code);
+      socket.data.roomCode = code;
+      cb?.({code});
+      emitRoom(room);
+    });
+
+    socket.on("room:mode", (data) => {
+      const room = roomFor(socket);
+      if (!room || room.hostId !== socket.id || room.phase !== "lobby" || !isMode(data?.mode)) return;
+      if (room.mode !== data.mode) {
+        room.mode = data.mode;
+        resetGame(room);
         emitRoom(room);
       }
-    }
-  });
-});
+    });
+    socket.on("room:leave", () => removePlayer(socket));
+    socket.on("game:lobby", () => {
+      const room = roomFor(socket);
+      if (!room || room.hostId !== socket.id) return;
+      resetGame(room);
+      emitRoom(room);
+    });
 
-server.listen(PORT, () => console.log(`Partyspel draait op http://localhost:${PORT}`));
+    socket.on("game:start", () => {
+      const room = roomFor(socket);
+      if (!room || room.hostId !== socket.id || room.phase !== "lobby") return;
+      if (room.players.size < modes[room.mode].minimum) return notice(socket, "Je hebt minimaal 2 spelers nodig.");
+      startRound(room);
+    });
+
+    socket.on("card:play", (data) => {
+      const room = roomFor(socket);
+      if (!room || room.mode !== "classic" || room.phase !== "playing" || data?.round !== room.round) return;
+      const player = room.players.get(socket.id);
+      if (room.submissions.some(s => s.playerId === socket.id) || !player.hand.includes(data?.card)) return;
+      player.hand = player.hand.filter(c => c !== data.card);
+      room.submissions.push({id: crypto.randomUUID(), playerId: socket.id, text: data.card});
+      socket.emit("hand:update", player.hand);
+      if (room.submissions.length === room.players.size) beginVoting(room);
+      emitRoom(room);
+    });
+
+    socket.on("game:vote", (data) => {
+      const room = roomFor(socket);
+      if (!room || room.mode !== "classic" || room.phase !== "voting" || data?.round !== room.round || room.votes.has(socket.id)) return;
+      const chosen = room.submissions.find(s => s.id === data?.submissionId);
+      if (!canVote(room, socket.id, chosen)) return notice(socket, "Je kunt alleen bij twee spelers op je eigen kaart stemmen.");
+      room.votes.set(socket.id, chosen.id);
+      finishVotingIfReady(room);
+      emitRoom(room);
+    });
+
+    socket.on("dare:choose", (data) => {
+      const room = roomFor(socket);
+      if (!room || room.mode === "classic" || room.phase !== "dare" || room.activePlayerId !== socket.id || data?.round !== room.round) return;
+      if (!["done", "drink", "skip"].includes(data?.choice)) return;
+      room.dareOutcome = data.choice;
+      if (data.choice === "done") room.players.get(socket.id).score++;
+      room.phase = "dareResult";
+      emitRoom(room);
+    });
+
+    socket.on("game:next", (data) => {
+      const room = roomFor(socket);
+      if (!room || room.hostId !== socket.id || data?.round !== room.round || !["result", "dareResult"].includes(room.phase)) return;
+      startRound(room);
+    });
+    socket.on("disconnect", () => removePlayer(socket));
+  });
+
+  return { app, server, io, rooms };
+}
+
+if (require.main === module) {
+  const { server } = createGameServer();
+  const PORT = process.env.PORT || 3000;
+  server.listen(PORT, () => console.log(`Partyspel draait op http://localhost:${PORT}`));
+}
+module.exports = { createGameServer };
