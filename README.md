@@ -18,12 +18,13 @@ Een origineel multiplayer partykaartspel met lobbycodes, gebouwd met Node.js, Ex
 
 ## Spelregels
 
-- Eén speler maakt een lobby en is de host/jury.
-- Deel de automatisch gegenereerde lobbycode.
-- Minimaal 3 spelers, maximaal 12.
-- Iedere speler behalve de host kiest een kaart bij de prompt.
-- De host kiest de grappigste inzending; die speler krijgt een punt.
-- De host start de volgende ronde.
+- Eén speler maakt een lobby en deelt de lobbycode.
+- Minimaal 2 spelers, maximaal 12.
+- Iedere speler krijgt 7 antwoordkaarten en legt per ronde één kaart in.
+- Als iedereen een kaart heeft ingelegd, worden de antwoorden anoniem getoond.
+- Iedere speler stemt op het grappigste antwoord; je kunt niet op je eigen kaart stemmen.
+- De kaart(en) met de meeste stemmen winnen. Bij gelijkspel krijgen alle winnaars een punt.
+- De host start de volgende ronde, maar speelt en stemt net als iedereen mee.
 
 ## Online zetten
 
