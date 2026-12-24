@@ -22,34 +22,100 @@ label{display:block;font-size:12px;font-weight:800;margin:20px 0 8px;color:#5752
 .gamegrid{display:grid;grid-template-columns:1fr 290px;gap:20px}.prompt{background:var(--ink);color:white;border-radius:20px;padding:25px;margin-bottom:18px;min-height:145px;display:flex;flex-direction:column;justify-content:space-between}.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.7px;color:#b9addd;text-transform:uppercase}.prompt h2{font:700 27px/1.15 "Space Grotesk";margin:18px 0 0}.hand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:white;border:1px solid var(--line);border-radius:15px;min-height:110px;padding:15px;text-align:left;font:700 15px/1.25 "Space Grotesk";cursor:pointer;transition:.15s;color:var(--ink)}.card:hover{border-color:var(--purple);transform:translateY(-3px);box-shadow:0 8px 18px #24144812}.card small{display:block;color:#a49bb5;font:700 9px "DM Sans";letter-spacing:1px;margin-bottom:13px}.side h3{font:700 17px "Space Grotesk"}.scoreline{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.score{font-weight:800;color:var(--purple)}.submission{border:1px solid var(--line);border-radius:14px;padding:17px;margin:10px 0;background:#fff;font:700 16px "Space Grotesk";cursor:pointer;width:100%;text-align:left}.submission:hover{border-color:var(--purple);background:#faf8ff}.submission small{display:block;color:var(--muted);font:500 11px "DM Sans";margin-top:9px}.waiting{text-align:center;padding:35px 20px;color:var(--muted)}.waiting strong{display:block;color:var(--ink);font:700 22px "Space Grotesk";margin-bottom:8px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:11px 16px;border-radius:99px;font-size:13px;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}.agegate{position:fixed;inset:0;z-index:20;background:#171326ed;display:grid;place-items:center;padding:20px}.agebox{max-width:440px;background:white;border-radius:22px;padding:30px;text-align:center;box-shadow:0 20px 70px #0005}.agebox h2{font:700 30px "Space Grotesk";margin-bottom:10px}.agebox p{color:var(--muted);line-height:1.55}.agebox .btn{width:100%;margin-top:10px}
 @media(max-width:760px){.top{margin-bottom:30px}.hero{grid-template-columns:1fr;gap:5px}.hero-copy{padding:0}.preview{height:245px}.mini-card{width:155px;height:205px;font-size:18px}.panel{padding:20px}.gamegrid{grid-template-columns:1fr}.side{order:2}.room-head{align-items:flex-start;flex-direction:column}h1{letter-spacing:-2.5px}.hand{grid-template-columns:1fr 1fr}}
 
-.mode-list{display:grid;gap:8px;margin:6px 0 16px}.mode-option{display:flex;align-items:center;text-align:left;gap:12px;width:100%;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);cursor:pointer;font:700 14px "DM Sans"}.mode-option[aria-pressed="true"]{border:2px solid var(--purple);padding:11px;background:#f8f6ff}.mode-icon{width:37px;height:37px;border-radius:10px;display:grid;place-items:center;flex:none;font-size:18px;background:#eeeaff}.mode-option[data-mode="dare"] .mode-icon{background:#e8f7a9}.mode-option[data-mode="intimacy"] .mode-icon{background:#ffe5ec}.mode-detail{display:block;color:var(--muted);font:500 11px "DM Sans";margin-top:3px}.mode-badge{margin-left:auto;background:#ffe5ec;color:#9e254d;border-radius:8px;padding:4px 7px;font-size:10px}.room-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.room-actions .btn{flex:none;padding:10px 13px}.select{width:100%;max-width:330px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fdfcff;color:var(--ink);font:700 14px "DM Sans"}.lobby-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.lobby-actions .btn{flex:none}.dare-card{min-height:220px;background:#323043;color:#fff}.dare-card[data-mode="dare"]{background:#d9f36a;color:#19152a}.dare-card[data-mode="intimacy"]{background:#a52e5e;color:#fff}.dare-card[data-mode="dare"] .eyebrow{color:#4b562c}.dare-card[data-mode="intimacy"] .eyebrow{color:#ffd3e3}.dare-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.dare-actions .pass{grid-column:1/-1}.dare-actions .btn{min-height:48px}.choice-notice{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.active-player{font-weight:800;color:var(--purple)}.player.active{border-color:var(--purple);background:#eeeaff}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}.submission.own{border-color:var(--purple)}.submission.own small{color:var(--purple);font-weight:700}.mode-select-label{margin-top:0}
-@media(max-width:480px){.wrap{padding:18px 14px 40px}.preview{height:210px}.mini-card{width:135px;height:175px;font-size:16px}.mini-card.three{font-size:15px}.panel{padding:17px}.room-actions{width:100%;justify-content:space-between}.dare-card{min-height:190px}.dare-actions{grid-template-columns:1fr}.dare-actions .pass{grid-column:auto}.hand{gap:8px}.card{padding:12px}}
+/* Game selection cards */
+.mode-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 16px}
+.mode-option{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:12px;min-width:0;width:100%;padding:9px 9px 15px;border:2px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .15s;font:700 15px/1.2 "Space Grotesk",sans-serif}
+.mode-option:hover:not(:disabled){transform:translateY(-2px);border-color:#b9aaf5}
+.mode-option[aria-pressed="true"]{border-color:var(--purple);background:#faf8ff;box-shadow:0 6px 16px #7057e817}
+.mode-option:disabled{cursor:default}
+.mode-option .selection-tick{position:absolute;z-index:2;right:13px;top:13px;background:var(--purple);color:white;display:none;width:24px;height:24px;border-radius:50%;place-items:center;font:700 14px "DM Sans"}
+.mode-option[aria-pressed="true"] .selection-tick{display:grid}
+.mode-art{position:relative;height:108px;overflow:hidden;border-radius:12px;display:grid;place-items:center;background:radial-gradient(ellipse at 70% 20%,#b5a4ff,#7057e8);isolation:isolate}
+.mode-option[data-mode="dare"] .mode-art{background:radial-gradient(ellipse at 70% 20%,#f0ffa8,#c5e65a)}
+.mode-art:before,.mode-art:after{content:"";position:absolute;border:1px solid #fff7;border-radius:50%;width:180px;height:180px;right:-60px;top:-105px;z-index:-1}
+.mode-art:after{width:128px;height:128px;right:auto;left:-42px;top:52px}
+.art-card{position:absolute;width:52px;height:72px;border-radius:9px;background:#291c56;transform:rotate(-18deg) translateX(-16px);box-shadow:0 7px 12px #1b114d42}
+.art-card.front{background:white;color:#7057e8;transform:rotate(12deg) translateX(14px);display:grid;place-items:center;font:700 30px "Space Grotesk";border:1px solid #e8e1ff}
+.mode-option[data-mode="dare"] .art-card{background:#32411d}
+.mode-option[data-mode="dare"] .art-card.front{background:#f9fff0;color:#465b13;border-color:#e4eca6}
+.mode-copy{display:block;padding:0 5px}
+.mode-detail{display:block;color:var(--muted);font:500 11px/1.45 "DM Sans";margin-top:5px}
+#lobbyModes{max-width:620px}
+#lobbyModes .mode-art{height:124px}
+.mode-select-label{margin-top:0}
+.round-options{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+.round-option{min-width:48px;padding:9px 14px;border:1px solid var(--line);background:#fff;border-radius:10px;font:700 14px "DM Sans";color:var(--ink);cursor:pointer}
+.round-option[aria-pressed="true"]{color:white;background:var(--purple);border-color:var(--purple)}
+.room-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.room-actions .btn{flex:none;padding:10px 13px}
+.stop-btn{background:#ffedf1;color:#a52e51}
+.lobby-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lobby-actions .btn{flex:none}
+.dare-card{min-height:220px;background:#d9f36a;color:#19152a}
+.dare-card .eyebrow{color:#4b562c}
+.dare-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.dare-actions .pass{grid-column:1/-1}
+.dare-actions .btn{min-height:48px}
+.choice-notice{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.active-player{font-weight:800;color:var(--purple)}
+.player.active{border-color:var(--purple);background:#eeeaff}
+.btn:disabled,.card:disabled,.submission:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.submission.own{border-color:var(--purple)}
+.submission.own small{color:var(--purple);font-weight:700}
+.prompt h2{line-height:1.35;overflow-wrap:anywhere}
+.blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--lime);color:var(--lime);line-height:1.05;font-weight:700;text-align:center;padding:0 7px}
+.filled-answer{background:#efeaff;color:#5a40c6;border-radius:5px;padding:1px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:800}
+.answer-sentence{line-height:1.5;overflow-wrap:anywhere}
+.hand-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.hand-heading h3{margin:0;font:700 18px "Space Grotesk"}
+.hand-count{font:700 12px "DM Sans";color:var(--purple);background:#eeeaff;border-radius:99px;padding:6px 10px;white-space:nowrap}
+.hand .card{min-height:125px;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:12px;overflow-wrap:anywhere}
+.hand .card small{margin:0}
+.hand .card span{font-size:16px;line-height:1.32}
+.hand .card:nth-last-child(1):nth-child(odd){grid-column:1/-1}
+.result-row{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.result-row .answer-sentence{flex:1;font-size:14px}
+.result-row .vote-number{font-size:12px;white-space:nowrap;font-weight:800;color:var(--purple)}
+.final-panel{padding:25px}
+.final-banner{text-align:center;background:#f0ebff;border-radius:18px;padding:28px 16px;margin-bottom:18px}
+.final-banner .trophy{font-size:46px;margin:0 0 8px}
+.final-banner h2{font-size:clamp(23px,5vw,36px);line-height:1.15;overflow-wrap:anywhere;margin:8px 0}
+.final-banner p{margin:0;color:#655786;font-size:14px}
+.standing{display:flex;gap:10px;align-items:center;padding:13px 10px;border-bottom:1px solid var(--line)}
+.standing.rank-one{background:#f8f6ff;border-radius:10px;border:0}
+.standing .rank{width:24px;text-align:center;font-size:13px;font-weight:800;color:var(--muted)}
+.standing .player-name{flex:1;overflow-wrap:anywhere;font-weight:700}
+.standing .points{white-space:nowrap;color:var(--purple);font-weight:800}
+@media(min-width:761px){.hero .mode-option .mode-art{height:102px}}
+@media(max-width:480px){.wrap{padding:18px 14px 40px}.preview{height:210px}.mini-card{width:135px;height:175px;font-size:16px}.mini-card.three{font-size:15px}.panel{padding:17px}.room-actions{width:100%;justify-content:space-between}.dare-card{min-height:190px}.dare-actions{grid-template-columns:1fr}.dare-actions .pass{grid-column:auto}.hand{gap:8px}.card{padding:12px}.mode-list{gap:8px}.mode-option{padding:7px 7px 12px}.mode-art,#lobbyModes .mode-art{height:93px}.mode-copy{padding:0 3px}.mode-detail{font-size:10px}.art-card{width:45px;height:62px}.round-option{min-width:39px;padding:9px 11px}.room-head{gap:10px}.prompt h2{font-size:24px}.result-row{gap:8px}.hand .card span{font-size:15px}}
 </style>
 </head>
 <body>
 <div id="agegate" class="agegate"><div class="agebox"><div style="font-size:38px">🔞</div><h2>Alleen voor 18+</h2><p>KaartKabaal bevat kaartspellen met volwassen humor en persoonlijke onderwerpen. Bevestig dat je 18 jaar of ouder bent om verder te gaan.</p><button class="btn primary" id="ageyes">Ik ben 18 jaar of ouder</button><button class="btn secondary" id="ageno">Ik ben jonger dan 18</button><p style="font-size:11px;margin:14px 0 0">Dit is een leeftijdsbevestiging, geen officiële leeftijdscontrole.</p></div></div><div class="wrap">
 <header class="top"><div class="brand"><div class="mark">✳</div> KaartKabaal</div><div class="pill">18+ · VOLWASSEN HUMOR</div></header>
 <main id="home" class="hero">
- <section class="hero-copy"><h1>Drie kaartspellen. <span>Eén groot kabaal.</span></h1><p class="lead">Kies een spel, nodig je vrienden uit en speel samen op je eigen telefoon.</p>
-  <div class="preview"><div class="mini-card one">Een danswedstrijd met de uitsmijter als jury</div><div class="mini-card two">Een rookmachine die de brandweer uitnodigt</div><div class="mini-card three">Wat is het geheim van een compleet ontspoord feestje?</div></div>
+ <section class="hero-copy"><h1>Twee kaartspellen. <span>Eén groot kabaal.</span></h1><p class="lead">Kies een spel, nodig je vrienden uit en speel samen op je eigen telefoon.</p>
+  <div class="preview"><div class="mini-card one">Een rectaal onderzoek</div><div class="mini-card two">Een ei leggen</div><div class="mini-card three">Mijn huisarts schrijft mij _____ voor tegen stress.</div></div>
  </section>
  <section class="panel"><h2>Schuif gezellig aan.</h2><p class="muted">Maak een nieuwe lobby of doe mee met een code.</p>
   <label for="name">JOUW NAAM</label><input id="name" maxlength="18" placeholder="Bijv. Kapitein Chaos">
   <label id="modeLabel">KIES JE SPEL</label>
-  <div class="mode-list" role="group" aria-labelledby="modeLabel">
-    <button class="mode-option" data-mode="classic" aria-pressed="true"><span class="mode-icon">✳</span><span>KaartKabaal<span class="mode-detail">Het grappigste antwoord wint</span></span></button>
-    <button class="mode-option" data-mode="dare" aria-pressed="false"><span class="mode-icon">⚡</span><span>Dare or Drink<span class="mode-detail">Grappige opdrachten met vrienden</span></span></button>
-    <button class="mode-option" data-mode="intimacy" aria-pressed="false"><span class="mode-icon">♥</span><span>Dare or Drink Intimacy<span class="mode-detail">Flirten, romantiek en verbinding</span></span><span class="mode-badge">18+</span></button>
-  </div>
+  <div class="mode-list" id="homeModes" role="group" aria-label="Kies je kaartspel">
+ <button class="mode-option" data-mode="classic" aria-pressed="true" type="button"><span class="mode-art" aria-hidden="true"><span class="art-card"></span><span class="art-card front">✳</span></span><span class="selection-tick" aria-hidden="true">✓</span><span class="mode-copy">KaartKabaal<span class="mode-detail">Vul de zin aan. Het grappigste antwoord wint.</span></span></button>
+ <button class="mode-option" data-mode="dare" aria-pressed="false" type="button"><span class="mode-art" aria-hidden="true"><span class="art-card"></span><span class="art-card front">⚡</span></span><span class="selection-tick" aria-hidden="true">✓</span><span class="mode-copy">Dare or Drink<span class="mode-detail">Grappige opdrachten met vrienden.</span></span></button>
+ </div>
   <div class="actions"><button class="btn primary" id="create">Maak lobby</button></div>
   <label for="roomcode">LOBBYCODE</label><input id="roomcode" maxlength="6" placeholder="BIJV. A3F91C" style="text-transform:uppercase">
   <div class="actions"><button class="btn secondary" id="join">Meedoen met code</button></div><div id="homeError" class="error"></div>
  </section>
 </main>
 <section id="room" class="hidden">
- <div class="room-head"><div><div class="eyebrow" style="color:#8c82a3">JOUW SPEELKAMER</div><h2 id="roomTitle" style="font:700 32px 'Space Grotesk';margin:5px 0">Lobby</h2><p class="muted" id="roomSubtitle">Wachten op spelers…</p></div><div class="room-actions"><button class="btn secondary hidden" id="backLobby">Terug naar lobby</button><button class="btn secondary" id="leave">Verlaten</button><button class="codebox" id="copyCode" style="border:0" title="Klik om te kopiëren">------ ⧉</button></div></div>
- <div class="panel" style="margin-bottom:20px"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font:700 17px 'Space Grotesk'">Aan tafel</h3><span class="muted" id="playerCount">0 spelers</span></div><div id="players" class="players"></div><div id="lobbyControls"><p class="muted" id="lobbyInfo">Iedereen speelt mee: vanaf 2 spelers. Deel de lobbycode met je vrienden.</p><div id="hostMode"><label for="lobbyMode" class="mode-select-label">SPEL</label><select class="select" id="lobbyMode"><option value="classic">KaartKabaal</option><option value="dare">Dare or Drink</option><option value="intimacy">Dare or Drink Intimacy 18+</option></select></div><div class="lobby-actions" style="margin-top:14px"><button id="start" class="btn primary" style="max-width:220px">Start het spel →</button><span class="muted hidden" id="guestLobby">Wachten tot de host het spel start…</span></div></div></div>
- <div id="game" class="hidden gamegrid"><div><div class="prompt" id="promptCard"><div class="eyebrow">RONDE <span id="round">1</span> · <span id="roundLabel">KAARTKABAAL</span></div><h2 id="prompt"></h2></div><div id="playArea"></div></div><aside class="panel side"><h3 id="scoreTitle">Scorebord</h3><div id="scores"></div><p class="muted" id="scoreRules" style="font-size:11px;margin:18px 0 0"></p></aside></div>
+ <div class="room-head"><div><div class="eyebrow" style="color:#8c82a3">JOUW SPEELKAMER</div><h2 id="roomTitle" style="font:700 32px 'Space Grotesk';margin:5px 0">Lobby</h2><p class="muted" id="roomSubtitle">Wachten op spelers…</p></div><div class="room-actions"><button class="btn stop-btn hidden" id="stopGame">Spel stoppen</button><button class="btn secondary hidden" id="backLobby">Terug naar lobby</button><button class="btn secondary" id="leave">Verlaten</button><button class="codebox" id="copyCode" style="border:0" title="Klik om te kopiëren">------ ⧉</button></div></div>
+ <div class="panel" style="margin-bottom:20px"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font:700 17px 'Space Grotesk'">Aan tafel</h3><span class="muted" id="playerCount">0 spelers</span></div><div id="players" class="players"></div><div id="lobbyControls"><p class="muted" id="lobbyInfo">Iedereen speelt mee: vanaf 2 spelers. Deel de lobbycode met je vrienden.</p><div id="gameSelection"><label class="mode-select-label">KIES HET SPEL</label><div class="mode-list" id="lobbyModes" role="group" aria-label="Kies je kaartspel">
+ <button class="mode-option" data-mode="classic" aria-pressed="true" type="button"><span class="mode-art" aria-hidden="true"><span class="art-card"></span><span class="art-card front">✳</span></span><span class="selection-tick" aria-hidden="true">✓</span><span class="mode-copy">KaartKabaal<span class="mode-detail">Vul de zin aan. Het grappigste antwoord wint.</span></span></button>
+ <button class="mode-option" data-mode="dare" aria-pressed="false" type="button"><span class="mode-art" aria-hidden="true"><span class="art-card"></span><span class="art-card front">⚡</span></span><span class="selection-tick" aria-hidden="true">✓</span><span class="mode-copy">Dare or Drink<span class="mode-detail">Grappige opdrachten met vrienden.</span></span></button>
+ </div><div id="roundSettings"><label id="roundSettingLabel">AANTAL RONDES</label><div class="round-options" id="roundOptions" role="group" aria-labelledby="roundSettingLabel"></div></div><p class="muted hidden" id="guestSettings"></p></div><div class="lobby-actions" style="margin-top:14px"><button id="start" class="btn primary" style="max-width:220px">Start het spel →</button><span class="muted hidden" id="guestLobby">Wachten tot de host het spel start…</span></div></div></div>
+ <div id="game" class="hidden gamegrid"><div><div class="prompt" id="promptCard"><div class="eyebrow"><span id="roundKind">RONDE</span> <span id="round">1</span> / <span id="roundLimit">10</span> · <span id="roundLabel">VUL DE ZIN AAN</span></div><h2 id="prompt"></h2></div><div id="playArea"></div></div><aside class="panel side" id="scorePanel"><h3 id="scoreTitle">Scorebord</h3><div id="scores"></div><p class="muted" id="scoreRules" style="font-size:11px;margin:18px 0 0"></p></aside></div>
 </section>
 </div><div id="toast" class="toast"></div>
 <script src="/socket.io/socket.io.js"></script>
@@ -57,26 +123,31 @@ label{display:block;font-size:12px;font-weight:800;margin:20px 0 8px;color:#5752
 const socket=io();
 const $=id=>document.getElementById(id);
 const modes={
-  classic:{label:'KaartKabaal',info:'Iedereen kiest een passende antwoordkaart en stemt op het grappigste antwoord.'},
-  dare:{label:'Dare or Drink',info:'Om de beurt krijgt een speler een grappige opdracht. Drinken is nooit verplicht.'},
-  intimacy:{label:'Dare or Drink Intimacy 18+',info:'Romantische en persoonlijke opdrachten voor volwassenen. Iedereen mag zonder uitleg passen.'}
+  classic:{label:'KaartKabaal',info:'Vul de zin aan met één van je vijf kaarten. Stem daarna op de grappigste combinatie.',roundLimits:[5,10,20,30,50,100]},
+  dare:{label:'Dare or Drink',info:'Om de beurt krijgt een speler een grappige opdracht. Drinken is nooit verplicht.',roundLimits:[5,10,20,30]}
 };
 let myId=socket.id,roomCode=null,isHost=false,hand=[],roomState=null,ageConfirmed=false,selectedMode='classic';
 $('ageyes').onclick=()=>{$('agegate').classList.add('hidden');ageConfirmed=true};
 $('ageno').onclick=()=>{document.querySelector('.agebox').innerHTML='<h2>Je kunt niet meedoen</h2><p>KaartKabaal is uitsluitend bedoeld voor volwassenen van 18 jaar en ouder.</p>'};
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
 function showError(msg){$('homeError').textContent=msg||''}
+function updateModeCards(container,mode,disabled=false){
+ $(container).querySelectorAll('.mode-option').forEach(b=>{
+   b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+   b.disabled=disabled;
+ });
+}
 function selectMode(mode){
  selectedMode=mode;
- document.querySelectorAll('.mode-option').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ updateModeCards('homeModes',mode);
  const previews={
-   classic:['Een danswedstrijd met de uitsmijter als jury','Een rookmachine die de brandweer uitnodigt','Wat is het geheim van een compleet ontspoord feestje?'],
-   dare:['Dare','Drink of pas','Verzin een dansmove en geef die een naam.'],
-   intimacy:['18+','Dare or Drink','Beschrijf je ideale romantische date.']
+   classic:['Een rectaal onderzoek','Een ei leggen','Mijn huisarts schrijft mij _____ voor tegen stress.'],
+   dare:['Dare','Drink of pas','Verzin een dansmove en geef die een naam.']
  };
  document.querySelectorAll('.mini-card').forEach((el,i)=>el.textContent=previews[mode][i]);
 }
-document.querySelectorAll('.mode-option').forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));
+$('homeModes').querySelectorAll('.mode-option').forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));
+$('lobbyModes').querySelectorAll('.mode-option').forEach(b=>b.onclick=()=>socket.emit('room:mode',{mode:b.dataset.mode}));
 function enter(code){roomCode=code;$('home').classList.add('hidden');$('room').classList.remove('hidden');$('roomTitle').textContent='Lobby '+code;$('copyCode').textContent=code+' ⧉'}
 function showHome(){
  roomCode=null;roomState=null;hand=[];isHost=false;$('room').classList.add('hidden');$('game').classList.add('hidden');$('home').classList.remove('hidden');$('playArea').replaceChildren();showError('');
@@ -89,77 +160,131 @@ $('create').onclick=()=>{if(!ageConfirmed)return toast('Bevestig eerst dat je 18
 $('join').onclick=()=>{if(!ageConfirmed)return toast('Bevestig eerst dat je 18+ bent.');request('room:join',{name:$('name').value,code:$('roomcode').value,ageConfirmed})};
 $('roomcode').addEventListener('keydown',e=>{if(e.key==='Enter')$('join').click()});
 $('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);toast('Lobbycode gekopieerd!')}catch{toast('Lobbycode: '+roomCode)}};
-$('leave').onclick=()=>{socket.emit('room:leave');showHome()};
-$('backLobby').onclick=()=>{if(confirm('Terug naar de lobby? De huidige score en ronde worden gereset.'))socket.emit('game:lobby')};
-$('lobbyMode').onchange=e=>socket.emit('room:mode',{mode:e.target.value});
+$('leave').onclick=()=>{if(roomState&&roomState.phase!=='lobby'&&roomState.phase!=='finished'&&!confirm('Wil je het spel verlaten?'))return;socket.emit('room:leave');showHome()};
+$('backLobby').onclick=()=>socket.emit('game:lobby');
+$('stopGame').onclick=()=>{if(roomState&&confirm('Spel stoppen en de huidige eindstand tonen? Een onvoltooide ronde telt niet mee.'))socket.emit('game:stop',{gameId:roomState.gameId})};
 $('start').onclick=()=>socket.emit('game:start');
 socket.on('connect',()=>myId=socket.id);
 socket.on('disconnect',()=>{if(roomCode){showHome();showError('Verbinding verbroken. Maak of betreed opnieuw een lobby.')}});
 socket.on('notice',toast);
-socket.on('hand:update',cards=>{hand=cards;renderHand()});
+socket.on('hand:update',cards=>{hand=cards;});
 socket.on('room:update',r=>{roomState=r;isHost=r.hostId===myId;renderRoom()});
-function renderRoom(){
- const r=roomState;if(!r||!roomCode)return;
- const mode=modes[r.mode]||modes.classic, classic=r.mode==='classic';
- const actor=r.players.find(p=>p.id===r.activePlayerId);
- $('roomTitle').textContent=mode.label;
- $('copyCode').textContent=r.code+' ⧉';$('playerCount').textContent=r.players.length+' spelers';
- $('players').innerHTML=r.players.map(p=>`<span class="player ${p.id===r.activePlayerId?'active':''}">${esc(p.name)}${p.isHost?'<span class="host">HOST</span>':''}${p.id===r.activePlayerId?'<span class="host">BEURT</span>':''}</span>`).join('');
- $('lobbyControls').classList.toggle('hidden',r.phase!=='lobby');
- $('hostMode').classList.toggle('hidden',!isHost);
- $('lobbyMode').value=r.mode;
- $('lobbyInfo').textContent=mode.info+' Minimaal 2 spelers.';
+function roundData(r,other={}){return {round:r.round,gameId:r.gameId,...other}}
+function renderSentence(prompt,answer){
+ const parts=String(prompt).split('_____');
+ if(parts.length!==2)return esc(prompt);
+ return esc(parts[0])+(answer===undefined?'<span class="blank">_____</span>':'<span class="filled-answer">'+esc(answer)+'</span>')+esc(parts[1]);
+}
+function resultCards(r){
+ const counts=r.voteCounts||{};
+ const sorted=[...r.submissions].sort((a,b)=>(counts[b.id]||0)-(counts[a.id]||0));
+ return sorted.map(s=>`<div class="result-row"><span class="answer-sentence">${renderSentence(r.prompt,s.text)}</span><strong class="vote-number">${counts[s.id]||0} ${counts[s.id]===1?'stem':'stemmen'}</strong></div>`).join('');
+}
+function renderLobby(r,mode){
+ const classic=r.mode==='classic';
+ updateModeCards('lobbyModes',r.mode,!isHost);
+ $('lobbyInfo').textContent=mode.info;
+ $('roundSettings').classList.toggle('hidden',!isHost);
+ $('roundSettingLabel').textContent=classic?'AANTAL RONDES':'AANTAL BEURTEN';
+ $('roundOptions').innerHTML=mode.roundLimits.map(n=>`<button class="round-option" type="button" data-limit="${n}" aria-pressed="${n===r.roundLimit}">${n}</button>`).join('');
+ $('roundOptions').querySelectorAll('[data-limit]').forEach(b=>b.onclick=()=>socket.emit('room:settings',{roundLimit:Number(b.dataset.limit)}));
+ $('guestSettings').classList.toggle('hidden',isHost);
+ $('guestSettings').textContent=r.roundLimit+(classic?' rondes':' beurten')+' · De host kiest het spel.';
  $('start').classList.toggle('hidden',!isHost);
  $('guestLobby').classList.toggle('hidden',isHost);
  $('start').disabled=r.players.length<2;
- $('backLobby').classList.toggle('hidden',!isHost||r.phase==='lobby');
- $('roomSubtitle').textContent=r.phase==='lobby'?'Lobby · Deel de code en verzamel je vrienden.':`Ronde ${r.round} · ${r.players.length} spelers aan tafel`;
- $('game').classList.toggle('hidden',r.phase==='lobby');if(r.phase==='lobby'){ $('playArea').replaceChildren(); return; }
+}
+function renderRoom(){
+ const r=roomState;if(!r||!roomCode)return;
+ const mode=modes[r.mode]||modes.classic, classic=r.mode==='classic';
+ const actorName=r.activePlayerName||'De speler';
+ const finished=r.phase==='finished';
+ $('roomTitle').textContent=mode.label;
+ $('copyCode').textContent=r.code+' ⧉';$('playerCount').textContent=r.players.length+' spelers';
+ $('players').innerHTML=r.players.map(p=>`<span class="player ${!finished&&p.id===r.activePlayerId?'active':''}">${esc(p.name)}${p.isHost?'<span class="host">HOST</span>':''}${!finished&&p.id===r.activePlayerId?'<span class="host">BEURT</span>':''}</span>`).join('');
+ $('lobbyControls').classList.toggle('hidden',r.phase!=='lobby');
+ $('stopGame').classList.toggle('hidden',!isHost||finished||r.phase==='lobby');
+ $('backLobby').classList.toggle('hidden',!isHost||!finished);
+ $('roomSubtitle').textContent=r.phase==='lobby'?'Lobby · Deel de code en verzamel je vrienden.':finished?'Einduitslag':`${classic?'Ronde':'Beurt'} ${r.round} van ${r.roundLimit} · ${r.players.length} spelers`;
+ $('game').classList.toggle('hidden',r.phase==='lobby');
+ if(r.phase==='lobby'){ $('playArea').replaceChildren();renderLobby(r,mode);return; }
+ $('promptCard').classList.toggle('hidden',finished);
+ $('scorePanel').classList.toggle('hidden',finished);
+ $('game').style.gridTemplateColumns=finished?'1fr':'';
+ if(finished){renderFinal(r,classic);return;}
  $('round').textContent=r.round;
- $('roundLabel').textContent=classic?r.categoryLabel:(actor?.name||'Speler')+' is aan de beurt';
- $('prompt').textContent=r.prompt;
+ $('roundLimit').textContent=r.roundLimit;
+ $('roundKind').textContent=classic?'RONDE':'BEURT';
+ $('roundLabel').textContent=classic?'VUL DE ZIN AAN':actorName+' is aan de beurt';
+ if(classic)$('prompt').innerHTML=renderSentence(r.prompt);else $('prompt').textContent=r.prompt;
  $('promptCard').classList.toggle('dare-card',!classic);
  $('promptCard').dataset.mode=r.mode;
- $('scoreTitle').textContent=classic?'Scorebord':'Uitgevoerde opdrachten';
+ $('scoreTitle').textContent='Scorebord';
  $('scores').innerHTML=[...r.players].sort((a,b)=>b.score-a.score).map(p=>`<div class="scoreline"><span>${esc(p.name)}</span><span class="score">${p.score} ✦</span></div>`).join('');
  $('scoreRules').textContent=classic
    ? (r.allowSelfVote?'Met 2 spelers mag je ook op je eigen kaart stemmen.':'Iedereen legt in en stemt mee. Je kunt niet op je eigen kaart stemmen.')
    : 'Iedereen krijgt om de beurt een opdracht. Een uitgevoerde opdracht levert een punt op. Passen is altijd toegestaan.';
  const area=$('playArea');
  if(r.phase==='playing'){
-   if((r.submittedPlayerIds||[]).includes(myId)){area.innerHTML='<div class="panel waiting"><strong>Jouw kaart is ingestuurd!</strong>We wachten tot iedereen een kaart heeft ingelegd.</div>'}
+   if(r.submittedPlayerIds.includes(myId)){area.innerHTML='<div class="panel waiting"><strong>Jouw kaart is ingestuurd!</strong>Je hebt een nieuwe kaart gekregen. We wachten op de andere spelers.</div>'}
    else renderHand();
  }else if(r.phase==='voting'){
    const alreadyVoted=r.votedPlayerIds.includes(myId);
    const options=r.submissions.filter(s=>r.allowSelfVote||!s.isOwn);
    if(alreadyVoted) area.innerHTML='<div class="panel waiting"><strong>Stem uitgebracht!</strong>Je stem is geheim. We wachten tot iedereen heeft gestemd…</div>';
-   else area.innerHTML='<h3 style="font:700 18px Space Grotesk">Welke kaart is het grappigst?</h3>'+(r.allowSelfVote?'<p class="muted">Je mag ook op je eigen kaart stemmen.</p>':'')+options.map(s=>`<button class="submission ${s.isOwn?'own':''}" data-id="${esc(s.id)}">${esc(s.text)}<small>${s.isOwn?'Jouw kaart · stem op dit antwoord':'Stem op dit antwoord'}</small></button>`).join('');
-   area.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>socket.emit('game:vote',{submissionId:b.dataset.id,round:r.round}));
+   else area.innerHTML='<h3 style="font:700 18px Space Grotesk">Welke zin is het grappigst?</h3>'+(r.allowSelfVote?'<p class="muted">Je mag ook op je eigen kaart stemmen.</p>':'')+options.map(s=>`<button class="submission ${s.isOwn?'own':''}" data-id="${esc(s.id)}"><span class="answer-sentence">${renderSentence(r.prompt,s.text)}</span><small>${s.isOwn?'Jouw kaart · stem op dit antwoord':'Stem op dit antwoord'}</small></button>`).join('');
+   area.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{
+     area.querySelectorAll('[data-id]').forEach(x=>x.disabled=true);
+     socket.emit('game:vote',roundData(r,{submissionId:b.dataset.id}));
+   });
  }else if(r.phase==='result'){
    const winners=r.winnerIds.map(id=>r.players.find(p=>p.id===id)).filter(Boolean);
-   const winnerNames=winners.map(p=>esc(p.name)).join(' & ') || 'Geen winnaar';
-   const counts=r.voteCounts||{};
-   area.innerHTML=`<div class="panel"><div class="waiting"><div style="font-size:35px">🏆</div><strong>${winnerNames} ${winners.length===1?'wint':'winnen'} deze ronde!</strong>Meeste stemmen — +1 punt per winnaar!</div><h3 style="font:700 17px Space Grotesk">De uitslag</h3>${r.submissions.map(s=>`<div class="scoreline"><span>${esc(s.text)}</span><strong>${counts[s.id]||0} stemmen</strong></div>`).join('')}${nextButton('Volgende ronde →')}</div>`;
+   const winnerNames=winners.map(p=>esc(p.name)).join(' & ');
+   const winTitle=winnerNames?`${winnerNames} ${winners.length===1?'wint':'winnen'} deze ronde!`:'Geen winnaar meer aan tafel';
+   area.innerHTML=`<div class="panel"><div class="waiting"><div style="font-size:35px">🏆</div><strong>${winTitle}</strong>Meeste stemmen — +1 punt per winnaar.</div><h3 style="font:700 17px Space Grotesk">De uitslag</h3>${resultCards(r)}${nextButton('Volgende ronde →')}</div>`;
    wireNext(r);
  }else if(r.phase==='dare'){
    const active=r.activePlayerId===myId;
    area.innerHTML=active
     ? '<div class="panel"><h2>Jij bent aan de beurt!</h2><p class="choice-notice">Kies wat prettig voelt. Een alcoholvrij drankje of zonder uitleg passen is altijd mogelijk. Doe opdrachten met anderen alleen als iedereen instemt.</p><div class="dare-actions"><button class="btn primary" data-choice="done">✓ Opdracht gedaan</button><button class="btn secondary" data-choice="drink">Drink (ook alcoholvrij)</button><button class="btn secondary pass" data-choice="skip">Overslaan</button></div></div>'
-    : `<div class="panel waiting"><strong>${esc(actor?.name||'De speler')} mag kiezen</strong>Wacht tot de speler de opdracht heeft gedaan, iets heeft gedronken of heeft overgeslagen.</div>`;
-   area.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>socket.emit('dare:choose',{choice:b.dataset.choice,round:r.round}));
+    : `<div class="panel waiting"><strong>${esc(actorName)} mag kiezen</strong>Wacht tot de speler de opdracht heeft gedaan, iets heeft gedronken of heeft overgeslagen.</div>`;
+   area.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{
+     area.querySelectorAll('[data-choice]').forEach(x=>x.disabled=true);
+     socket.emit('dare:choose',roundData(r,{choice:b.dataset.choice}));
+   });
  }else if(r.phase==='dareResult'){
    const outcomes={done:'heeft de opdracht gedaan! +1 punt.',drink:'heeft gekozen voor een drankje.',skip:'heeft de opdracht overgeslagen.'};
-   area.innerHTML=`<div class="panel"><div class="waiting"><div style="font-size:35px">${r.dareOutcome==='done'?'✦':'✓'}</div><strong>${esc(actor?.name||'De speler')}</strong>${outcomes[r.dareOutcome]||''}</div>${nextButton('Volgende speler →')}</div>`;
+   area.innerHTML=`<div class="panel"><div class="waiting"><div style="font-size:35px">${r.dareOutcome==='done'?'✦':'✓'}</div><strong>${esc(actorName)}</strong>${outcomes[r.dareOutcome]||''}</div>${nextButton('Volgende speler →')}</div>`;
    wireNext(r);
  }
 }
 function nextButton(label){return isHost?`<div style="text-align:center;margin-top:20px"><button class="btn primary" id="next" style="max-width:245px">${label}</button></div>`:'<p class="muted" style="text-align:center;margin:15px 0 0">Wachten op de host…</p>'}
-function wireNext(r){if($('next'))$('next').onclick=()=>socket.emit('game:next',{round:r.round})}
+function wireNext(r){if($('next'))$('next').onclick=()=>{$('next').disabled=true;socket.emit('game:next',roundData(r))}}
 function renderHand(){
  const r=roomState;
  if(!r||r.phase!=='playing'||r.mode!=='classic'||r.submittedPlayerIds.includes(myId))return;
- const area=$('playArea');area.innerHTML='<h3 style="font:700 18px Space Grotesk">Kies één passende antwoordkaart</h3><div class="hand">'+hand.map((c,i)=>`<button class="card" data-index="${i}"><small>JOUW KAART</small>${esc(c)}</button>`).join('')+'</div>';
- area.querySelectorAll('[data-index]').forEach(b=>b.onclick=()=>{const card=hand[Number(b.dataset.index)];socket.emit('card:play',{card,round:r.round})});
+ const area=$('playArea');area.innerHTML='<div class="hand-heading"><h3>Kies je antwoord</h3><span class="hand-count">'+hand.length+' kaarten</span></div><p class="muted">Je houdt de andere vier kaarten en krijgt na het spelen één nieuwe.</p><div class="hand">'+hand.map((c,i)=>`<button class="card" data-index="${i}"><small>KAARTKABAAL</small><span>${esc(c)}</span></button>`).join('')+'</div>';
+ area.querySelectorAll('[data-index]').forEach(b=>b.onclick=()=>{
+   const card=hand[Number(b.dataset.index)];
+   area.querySelectorAll('[data-index]').forEach(x=>x.disabled=true);
+   socket.emit('card:play',roundData(r,{card}));
+ });
+}
+function renderFinal(r,classic){
+ const standings=r.finalStandings||[];
+ const winners=standings.filter(p=>r.finalWinnerIds.includes(p.id));
+ const title=winners.length===1?esc(winners[0].name)+' wint!':winners.length>1?'Gelijkspel: '+winners.map(p=>esc(p.name)).join(' & '):'Geen winnaar';
+ const points=winners.length?`${winners[0].score} ${winners[0].score===1?'punt':'punten'}`:'Er zijn geen punten behaald.';
+ const reason=r.endReason==='stopped'?'Spel vroegtijdig gestopt':r.endReason==='notEnoughPlayers'?'Spel beëindigd: te weinig spelers':'Spel afgelopen';
+ const count=`${r.completedRounds} van ${r.roundLimit} ${classic?'rondes':'beurten'} gespeeld`;
+ const rows=standings.map((p,i)=>{
+   const rank=standings.findIndex(x=>x.score===p.score)+1;
+   return `<div class="standing ${r.finalWinnerIds.includes(p.id)?'rank-one':''}"><span class="rank">${rank}</span><span class="player-name">${esc(p.name)}${p.id===myId?' (jij)':''}</span><span class="points">${p.score} ✦</span></div>`;
+ }).join('');
+ const last=classic&&r.lastRoundComplete&&r.submissions.length
+   ?`<h3 style="font:700 17px Space Grotesk;margin:24px 0 4px">Laatste ronde</h3>${resultCards(r)}`:'';
+ $('playArea').innerHTML=`<div class="panel final-panel"><div class="final-banner"><div class="trophy">${winners.length?'🏆':'✳'}</div><p>${reason} · ${count}</p><h2>${title}</h2><p>${points}</p></div><h3 style="font:700 18px Space Grotesk">Eindstand</h3>${rows}${last}${isHost?'<div style="margin-top:20px;text-align:center"><button class="btn primary" id="newGame">Terug naar lobby →</button></div>':'<p class="muted" style="text-align:center;margin:20px 0 0">Wachten tot de host een nieuw spel kiest…</p>'}</div>`;
+ if($('newGame'))$('newGame').onclick=()=>socket.emit('game:lobby');
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 </script>

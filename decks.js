@@ -1,173 +1,197 @@
 "use strict";
 
-// Alle klassieke prompts vragen om een zelfstandig naamwoord of een gebeurtenis.
-// Daardoor past elke antwoordkaart uit de betreffende categorie ook grammaticaal.
-const classicDecks = [
-  {
-    id: "dating", label: "Dates & flirten",
-    prompts: [
-      "Wat is de grootste rode vlag op een eerste date?",
-      "Wat mag er absoluut niet op mijn datingprofiel staan?",
-      "Wat is het geheime ingrediënt van een rampzalige date?",
-      "Wat zorgt ervoor dat ik nooit meer een tweede date krijg?",
-      "Wat maakte mijn blind date onvergetelijk?",
-      "Wat bezorgde mij het meest ongemakkelijke moment in het restaurant?",
-      "Wat ontbrak er nog aan mijn totaal mislukte date?",
-      "Wat is de slechtste verrassing op Valentijnsdag?"
-    ],
-    answers: [
-      "Een date die eindigt met ‘ik bel je’ en een blokkade.",
-      "Een veel te dure fles wijn om indruk te maken.",
-      "Een ex die ineens ‘hey stranger’ appt.",
-      "Een datingprofiel met ‘ik hou niet van drama’.",
-      "Een flirtpoging met de charme van een natte vaatdoek.",
-      "Een romantisch diner met voedselvergiftiging als dessert.",
-      "Een onverwachte rekening na een ‘gratis’ date.",
-      "Een flirt met iemand die crypto als persoonlijkheid heeft.",
-      "Een romantische verrassing van de belastingdienst.",
-      "Een date met iemand die zijn moeder laat kiezen wat hij aantrekt.",
-      "Een PowerPoint over alle vorige relaties.",
-      "Een tafel voor twee en een rekening voor zes.",
-      "Een date die zijn eigen profielfoto niet herkent.",
-      "Een liefdesbrief die begint met ‘Geachte heer/mevrouw’.",
-      "Een sollicitatiegesprek vermomd als lunch.",
-      "Een ongemakkelijke vergelijking met iemands ex.",
-      "Een romantisch uitje naar de wasstraat.",
-      "Een liefdesverklaring met typefouten én de verkeerde naam."
-    ]
-  },
-  {
-    id: "party", label: "Feest & chaos",
-    prompts: [
-      "Wat is het geheim van een compleet ontspoord feestje?",
-      "Wat zorgde ervoor dat de buren vannacht wakker lagen?",
-      "Wat was het hoogtepunt van het vrijgezellenweekend?",
-      "Wat is de reden dat ik nooit meer de feestplanning doe?",
-      "Wat was het gevolg van die ontspoorde afterparty?",
-      "Wat heeft iedereen tijdens het feestje gezien maar niemand gefilmd?",
-      "Wat is het laatste wat je bij een chique feest verwacht?",
-      "Wat moet ik de volgende ochtend aan mijn vrienden uitleggen?"
-    ],
-    answers: [
-      "Een kater die zelfs Google Calendar niet kan verklaren.",
-      "Een dramatische karaokeversie van een liefdesballad.",
-      "Een weekendje weg dat eindigt bij de huisartsenpost.",
-      "Een vrijgezellenfeest dat juridisch advies nodig heeft.",
-      "Een veel te serieuze speech over emotionele beschikbaarheid.",
-      "Een voicemail die ik nooit meer durf terug te luisteren.",
-      "Een afterparty waar zelfs de planten zich voor schamen.",
-      "Een liefdesbrief aan de dj die niet eens aan het draaien was.",
-      "Een rookmachine die de brandweer uitnodigt.",
-      "Een ballonnenboog die de hele wc blokkeert.",
-      "Een danswedstrijd met de uitsmijter als jury.",
-      "Een ongevraagde congalijn door de garderobe.",
-      "Een taxirit met vier verdwaalde feestgangers.",
-      "Een playlist met uitsluitend afscheidsliedjes.",
-      "Een onverwachte speech van de bezorger.",
-      "Een confettikanon in een kamer met een laag plafond.",
-      "Een verjaardagstaart met de naam van een onbekende.",
-      "Een nep-award voor de slechtste dansmoves."
-    ]
-  },
-  {
-    id: "awkward", label: "Gênante momenten",
-    prompts: [
-      "Wat is de reden dat ik uit de groepsapp ben gezet?",
-      "Wat stuurde ik per ongeluk naar mijn baas?",
-      "Wat hadden mijn vrienden nooit over mij mogen ontdekken?",
-      "Wat zat er in de familieapp dat daar absoluut niet hoorde?",
-      "Wat veroorzaakt een ongemakkelijke stilte tijdens een familiediner?",
-      "Wat maakt mijn sollicitatiegesprek onvergetelijk?",
-      "Wat is het onderwerp van het volgende roddelverhaal over mij?",
-      "Wat hoop ik nooit meer terug te zien in mijn zoekgeschiedenis?"
-    ],
-    answers: [
-      "Een gênante bekentenis in de familieapp.",
-      "Een appje van mijn moeder precies op het verkeerde moment.",
-      "Een veel te persoonlijke voice memo.",
-      "Een groepschat die beter nooit had bestaan.",
-      "Een ongemakkelijke ontdekking in de zoekgeschiedenis.",
-      "Een selfie met een zeer onflatteuze achtergrond.",
-      "Een schermafbeelding van mijn eigen roddelgesprek.",
-      "Een autocorrect-blunder met permanente gevolgen.",
-      "Een zoekopdracht naar ‘hoe doe ik alsof ik werk’.",
-      "Een per ongeluk ingeschakelde microfoon.",
-      "Een automatische e-mail met ‘Groetjes, mama’.",
-      "Een uitgebreide recensie van mijn eigen ongemakkelijke gedrag.",
-      "Een foto van mijn mislukte thuiskapsel.",
-      "Een dansfilmpje dat absoluut privé had moeten blijven.",
-      "Een bericht bedoeld voor mijn beste vriend.",
-      "Een lijst met excuses om niet naar een vergadering te gaan.",
-      "Een spraakbericht van zeven minuten zonder enige context.",
-      "Een zeer persoonlijke bijnaam die iedereen ineens kent."
-    ]
-  },
-  {
-    id: "relationship", label: "Relaties & thuis",
-    prompts: [
-      "Wat verklaart waarom mijn ex nog steeds boos is?",
-      "Wat trof ik aan tijdens een onverwacht bezoek van mijn partner?",
-      "Wat kan een romantische avond direct verpesten?",
-      "Wat is de slechtste verrassing om thuis te vinden?",
-      "Wat maakte ons eerste weekendje samen onvergetelijk?",
-      "Wat is het onderwerp van onze volgende relatietherapiesessie?",
-      "Wat hoort absoluut niet thuis in een romantische hotelkamer?",
-      "Wat hebben mijn schoonouders over mij ontdekt?"
-    ],
-    answers: [
-      "Een bed vol kruimels en twijfelachtige keuzes.",
-      "Een buurman die nét iets te enthousiast meeluistert.",
-      "Een hotelkamer met dunne muren en luidruchtige buren.",
-      "Een bijzonder creatieve smoes om vroeg naar huis te gaan.",
-      "Een ontbijt op bed met koude friet.",
-      "Een ongemakkelijke ontdekking in de nachtkastla.",
-      "Een partner die ‘we moeten praten’ zegt tijdens het ontbijt.",
-      "Een gedeelde agenda vol mysterieuze afspraken.",
-      "Een berg wasgoed met een eigen postcode.",
-      "Een etentje dat ik per ongeluk dubbel geboekt heb.",
-      "Een trouwalbum van een stel dat we niet kennen.",
-      "Een enorme ruzie over de laatste friet.",
-      "Een hotelkamer met uitzicht op een blinde muur.",
-      "Een geheime verzameling lelijke mokken.",
-      "Een romantisch kaarsje met de geur van oude kaas.",
-      "Een verrassingsweekend dat ik een maand te vroeg verklap.",
-      "Een wekker die elke zondag om zes uur afgaat.",
-      "Een liefdesbrief die eigenlijk een boodschappenlijstje was."
-    ]
-  },
-  {
-    id: "absurd", label: "Pure onzin",
-    prompts: [
-      "Wat is het geheime wapen van de slechtste superheld ooit?",
-      "Wat vind je in de minibar van het raarste hotel ter wereld?",
-      "Wat zou de mascotte van onze vriendengroep moeten zijn?",
-      "Wat krijg je bij aankoop van het meest waardeloze kerstpakket?",
-      "Wat wordt het onderwerp van de gekste documentaire ooit?",
-      "Wat wordt de nieuwe attractie in het slechtste pretpark?",
-      "Wat is het belangrijkste item in mijn overlevingspakket?",
-      "Wat zou ik absoluut nooit op de rommelmarkt kopen?"
-    ],
-    answers: [
-      "Een duif met ambitie.",
-      "Een wc-borstel met Bluetooth.",
-      "Een opblaasbare coach die alleen maar klaagt.",
-      "Een boze hamster met een stropdas.",
-      "Een koelkast met verlatingsangst.",
-      "Een robot die alleen de afwas vies maakt.",
-      "Een fles water uit de printer.",
-      "Een banaan met een eigen managementteam.",
-      "Een onzichtbare paraplu zonder handvat.",
-      "Een badjas met ingebouwde deurbel.",
-      "Een op afstand bestuurbare bloemkool.",
-      "Een gouden trofee voor verkeerd parkeren.",
-      "Een sprekende sok met een superioriteitscomplex.",
-      "Een cursus professioneel uitstellen.",
-      "Een polonaise met alleen kantoormeubilair.",
-      "Een miniatuurkasteel voor een zeer veeleisende goudvis.",
-      "Een zelfrijdende kruiwagen zonder rem.",
-      "Een mysterieuze doos met nóg een mysterieuze doos."
-    ]
-  }
+// Eén open plek per zin. Antwoorden zijn zelfstandige naamwoordgroepen of
+// genominaliseerde handelingen: zonder verplicht lidwoord, geslacht of getal.
+// Daardoor kan een speler elke kaart uit zijn blijvende hand inzetten.
+const classicPrompts = [
+  "Mijn huisarts schrijft mij voortaan _____ voor tegen stress.",
+  "Op mijn datingprofiel staat dat ik geen dag zonder _____ kan.",
+  "In de grafrede van mijn opa werd iets gezegd over _____, en toen was het stil.",
+  "Voor mijn volgende verjaardag heb ik _____ op mijn verlanglijstje gezet.",
+  "Het enige wat mijn schoonouders niet over mij mochten weten, was mijn liefde voor _____.",
+  "Bij mijn sollicitatiegesprek bleek dat ik gespecialiseerd ben in _____.",
+  "De serveerster vroeg of we nog interesse hadden in _____ als dessert.",
+  "Volgens de buurvrouw klonk ons feestje vannacht als _____.",
+  "Mijn moeder vond _____ onder mijn bed en eiste onmiddellijk een verklaring.",
+  "De gemeente geeft vanaf morgen subsidie voor _____.",
+  "Ik heb mijn spaargeld geïnvesteerd in _____ en mijn bank belt sindsdien elke week.",
+  "De priester besloot tijdens de huwelijksceremonie _____ ter sprake te brengen.",
+  "Mijn verzekeraar weigert een schadeclaim te vergoeden vanwege _____.",
+  "Bij de douane moest ik uitleggen waarom ik _____ mee op vakantie nam.",
+  "Mijn therapeut vermoedt dat al mijn problemen terug te voeren zijn op _____.",
+  "De baas heeft _____ toegevoegd aan de verplichte teamdag.",
+  "In plaats van een welkomstdrankje bood het hotel ons _____ aan.",
+  "Op mijn cv staat bij bijzondere vaardigheden: ervaring met _____.",
+  "Toen de burgemeester _____ onthulde, werd er heel voorzichtig geklapt.",
+  "Het restaurant kreeg één ster vanwege _____.",
+  "De huisarts zei dat ik _____ voortaan rustig moest opbouwen.",
+  "Tijdens het kerstdiner werd mijn vader emotioneel door _____.",
+  "Mijn ideale eerste date begint met _____.",
+  "De leraar betrapte mij terwijl ik een presentatie voorbereidde over _____.",
+  "Op het familiefeest brak ruzie uit over _____.",
+  "De enige reden dat ik geen huisdier mag, is mijn eerdere ervaring met _____.",
+  "Na drie weken op de camping droom ik vooral van _____.",
+  "De kapper vroeg of ik deze keer iets wilde proberen met _____.",
+  "In het testament stond dat ik recht had op _____ en verder helemaal niets.",
+  "Het nieuwe fitnessprogramma belooft resultaat dankzij _____.",
+  "Ik probeer mijn ex terug te winnen met _____.",
+  "Op mijn eerste werkdag kreeg ik een spoedcursus in _____.",
+  "Volgens de handleiding mag je dit apparaat nooit gebruiken in combinatie met _____.",
+  "Het grootste mysterie van de familie blijft _____.",
+  "Voor de talentenjacht heb ik maandenlang geoefend met _____.",
+  "De reisleider waarschuwde ons voor _____ in het zwembad.",
+  "Het perfecte romantische avondje thuis begint met _____.",
+  "Ik werd uit de buurtapp gezet na een bericht over _____.",
+  "Mijn advocaat adviseert mij om niets meer te zeggen over _____.",
+  "De tandarts blijft maar doorvragen over mijn fascinatie voor _____.",
+  "Tijdens het teamuitje stond een workshop over _____ op het programma.",
+  "Mijn oma denkt nog steeds dat TikTok vooral bestaat uit filmpjes over _____.",
+  "De nieuwe attractie in het pretpark draait helemaal om _____.",
+  "Mijn collega nam voor zijn afscheid _____ mee naar kantoor.",
+  "De buurman dreigt te verhuizen vanwege _____.",
+  "Ik kreeg een staande ovatie nadat ik vertelde over _____.",
+  "Volgens mijn horoscoop moet ik deze week oppassen voor _____.",
+  "De school stuurde een nieuwsbrief met een belangrijke waarschuwing over _____.",
+  "Voor het jaarlijkse familieportret koos mijn oom als thema _____.",
+  "De eerste les op de rijschool ging verrassend genoeg over _____.",
+  "Onze grootste uitvinding zou nooit zijn ontstaan zonder _____.",
+  "De bruid vroeg haar gasten tijdens het diner om respect voor _____.",
+  "Mijn grootste nachtmerrie begint meestal met _____.",
+  "In het wellnesshotel kon ik kiezen uit een massage of _____.",
+  "De nieuwe directeur wil binnen een maand meer aandacht voor _____.",
+  "De verslaggever stelde mij op straat een ongemakkelijke vraag over _____.",
+  "Toen ik thuiskwam, bleek de hele woonkamer in het teken te staan van _____.",
+  "Het museum opende een tentoonstelling over _____.",
+  "Mijn eerste tatoeage was een eerbetoon aan _____.",
+  "De coach beweert dat ons team kampioen kan worden met _____.",
+  "Op mijn verlanglijstje voor Sinterklaas stond bovenaan _____.",
+  "Iedereen wist dat het vrijgezellenfeest uit de hand liep toen het gesprek ging over _____.",
+  "De kinderen konden tijdens de familiedag een demonstratie bekijken van _____.",
+  "De uitreiking van de Nobelprijs werd onderbroken door een discussie over _____.",
+  "Mijn broer durft sinds de vakantie niet meer te praten over _____.",
+  "Het geheim van mijn jeugdige uitstraling is volgens mij _____.",
+  "In het plaatselijke café ontstond een nieuwe traditie rond _____.",
+  "De politie belde aan met een paar vragen over _____.",
+  "Tijdens mijn sollicitatie werd gevraagd of ik ervaring had met _____.",
+  "De diëtist vond dat mijn obsessie met _____ niets met voeding te maken had.",
+  "Voor mijn huwelijk wil ik absoluut geen speech over _____.",
+  "Bij de jaarlijkse APK bleek onze auto niet bestand tegen _____.",
+  "De oppas stuurde om middernacht een zorgwekkend bericht over _____.",
+  "Het bedrijfsfeest had als dresscode iets geïnspireerd op _____.",
+  "Mijn droomhuis heeft een aparte kamer voor _____.",
+  "Het nieuwe bordspel draait volledig om _____.",
+  "De presentator vroeg of het publiek klaar was voor de grote finale met _____.",
+  "Mijn moeder bood haar excuses aan voor mijn jarenlange interesse in _____.",
+  "De hele trein keek mijn kant op toen ik begon over _____.",
+  "Volgens de dierenarts is mijn huisdier overdreven geïnteresseerd in _____.",
+  "De bakker verkoopt sinds kort een speciale editie geïnspireerd op _____.",
+  "Op het vliegveld ging het alarm af vanwege een vermoeden van _____.",
+  "De nieuwe reclameslogan belooft een beter leven dankzij _____.",
+  "Mijn huisgenoot vindt _____ een prima reden om de afwas niet te doen.",
+  "De schoolreünie draaide uiteindelijk voornamelijk om _____.",
+  "Aan het einde van het sollicitatiegesprek bood de directeur mij _____ aan.",
+  "Op de rommelmarkt vond ik eindelijk iets dat mij deed denken aan _____.",
+  "Volgens de handleiding is _____ het geheime ingrediënt voor een geslaagde barbecue.",
+  "Mijn vrienden hebben een WhatsApp-groep opgericht die alleen maar gaat over _____.",
+  "De talkshow moest vroegtijdig stoppen door een discussie over _____.",
+  "De reisverzekering biedt verrassend genoeg geen dekking voor _____.",
+  "De sportschool introduceert volgende week een les met als thema _____.",
+  "Op het vrijgezellenfeest moest de bruidegom een gedicht voordragen over _____.",
+  "Bij het verlaten van de lift kreeg ik een ongemakkelijk compliment over _____.",
+  "De makelaar vertelde dat het appartement ideaal was voor _____.",
+  "In de jaarlijkse familiefoto wilde niemand naast _____ staan.",
+  "De directeur had het over innovatie, maar bedoelde eigenlijk _____.",
+  "Mijn laatste woorden op het podium gingen natuurlijk over _____.",
+  "De beste herinnering aan mijn studententijd heb ik aan _____.",
+  "Wanneer ik later rijk en beroemd ben, wil ik bekendstaan om _____."
+];
+
+// Eén grote gemengde antwoordstapel, zodat bewaren van vier kaarten zinvol is.
+const classicAnswers = [
+  "een rectaal onderzoek", "vastzitten in het toilet", "gebruikte panties", "een ei leggen",
+  "een scheet met een verrassende afdronk", "een vluchtende tandarts", "een zweetplek in de vorm van Nederland",
+  "een verstopte wc met karakter", "een duif met een burn-out", "een frikandel in mijn achterzak",
+  "een potje teenkaas", "een onderbroek binnenstebuiten", "een stagiair met grootheidswaanzin",
+  "een likkende lama", "een polonaise door een crematorium", "een diarree-aanval in een witte broek",
+  "een wanhopige poging tot twerken", "een dikke snor van mayonaise", "een kromme komkommer met ambities",
+  "een intiem gesprek met de belastingdienst", "een oma op een elektrische step", "een bezwete yogales",
+  "een enkele sok met een verleden", "een emotionele speech over fritessaus", "een geheim dubbelleven als tuinkabouter",
+  "een huilende gehaktbal", "een verdwaalde rol toiletpapier", "een kapotte dildo in de kringloopwinkel",
+  "een handdoek die al drie weken nat is", "een kaassoufflé onder mijn kussen", "een ongemakkelijk proefritje op een scootmobiel",
+  "een ingegroeide teennagel", "een kunstgebit in de soep", "een vergeten tampon in de rugzak",
+  "een dramatische aflevering van mijn darmflora", "een onverwachte ontmoeting met een naaktslak",
+  "een glitterpak dat veel te strak zit", "een opblaasbare krokodil met bindingsangst",
+  "een bejaarde hamster met een identiteitscrisis", "een angstige goudvis in therapie",
+  "een driedubbele onderkin op de pasfoto", "een beschimmelde boterham uit 2014",
+  "een horrorverhaal uit de nachtkastla", "een sok die aan het plafond plakt",
+  "een romantisch diner bij de snackbar", "een overenthousiaste proctoloog",
+  "een verzameling afgeknipte nagels", "een belachelijk klein handdoekje",
+  "een gender reveal voor een aardappel", "een boze meeuw met een zak patat",
+  "een toiletbril met Bluetooth", "een dramatische sprong over een plas",
+  "een uitgebreid rapport over mijn stoelgang", "een reclamefolder voor aambeienzalf",
+  "een huilbui in de IKEA", "een sollicitatiegesprek in een badjas",
+  "een zak diepvrieserwten op mijn voorhoofd", "een levensgrote kartonnen versie van mezelf",
+  "een neusspray met persoonlijke problemen", "een vriendschap met een vuilnisbak",
+  "een collectieve niesbui", "een krappe lift vol zweterige mensen",
+  "een zeer persoonlijke bijnaam", "een noodpakket met kroketten",
+  "een verjaardagstaart met de verkeerde naam", "een opblaasbare date",
+  "een nachtelijke zoektocht naar mijn broek", "een pakketje van de douane",
+  "een beroemdheid met een pruik van spaghetti", "een roadtrip met zes geiten",
+  "een onverwachte rekening van de dierenarts", "een pizzadoos vol schaamte",
+  "een natte vaatdoek met een eigen mening", "een jacuzzi vol soep",
+  "een magnetron vol sokken", "een vergeten lunch onder de motorkap",
+  "een willekeurige wildvreemde die me papa noemt", "een gênante voice memo in de familieapp",
+  "een verwend konijn met een advocaat", "een trouwring uit een kauwgomballenautomaat",
+  "een verrassingsbezoek van mijn ex", "een opvliegende kip in de slaapkamer",
+  "een danswedstrijd met een stofzuiger", "een geheime kelder vol tuinstoelen",
+  "een brandalarm tijdens een toiletbezoek", "een gênante scan van mijn billen",
+  "een hilarisch slechte imitatie van een koe", "een wc-borstel in een cadeaudoos",
+  "een groep roddelende flamingo's", "een nep-snor op een paspoortfoto",
+  "een ongevraagd advies over mijn liefdesleven", "een ongepast geluid in een stille bibliotheek",
+  "een sokpop die mijn manager is geworden", "een kleffe pannenkoek in mijn portemonnee",
+  "een verdwaalde schoonmoeder", "een huwelijksaanzoek met een kapsalon",
+  "een reuzenzak condooms bij de kassa", "een ongemakkelijke bodycheck",
+  "een huilende clown op een kinderfeestje", "een abrupt einde aan mijn toiletpauze",
+  "een krokodil in een gebreide trui", "een tupperwarebak vol geheimen",
+  "een ongemakkelijke röntgenfoto", "een gênante erectie van een springkussen",
+  "een natte broek na een niesbui", "een propje papier met een grote droom",
+  "een fles parfum met de geur van augurken", "een scheve string aan de waslijn",
+  "een plakkerige afstandsbediening", "een opblaasbare eenhoorn met pech",
+  "een borstkas vol mislukte tatoeages", "een pratende cactus die mij beledigt",
+  "een woedende tante bij de barbecue", "een onverklaarbare hoeveelheid glitter tussen mijn tenen",
+  "een misplaatste deodorantreclame", "een toiletbezoek van drie kwartier",
+  "een zakje chips dat luider klinkt dan de film", "een mysterieuze deuk op mijn voorhoofd",
+  "een veel te enthousiaste fysiotherapeut", "een selfie waarop alleen mijn neus staat",
+  "een onverwacht collectief boertje", "een karaoke-optreden van mijn schoonvader",
+  "een bureau vol lege sausbakjes", "een fotolijstje met mijn ex erin",
+  "een verwarde goochelaar in ondergoed", "een familieruzie over een magnetron",
+  "een kantoorstoel die piept bij iedere beweging", "een ongevraagd voetbad",
+  "een wanhopige poging tot moonwalken", "een papieren kroon met een vlek erop",
+  "een rat die doet alsof hij mijn baas is", "een goudkleurige rollator",
+  "een bak yoghurt in mijn sportschoenen", "een album vol ongemakkelijke selfies",
+  "een volledig mislukte poging tot flirten", "een tandenborstel met een verdachte geschiedenis",
+  "een piepkleine cowboyhoed", "een onzichtbare hand in de zak chips",
+  "een professioneel schetenkussen", "een gênante bult in mijn joggingbroek",
+  "een polsbandje van een feestje waar ik niet was", "een ongevraagd interview op de wc",
+  "een briefje van de dokter met drie uitroeptekens", "een huilend standbeeld",
+  "een natgespetterde stropdas", "een cursus romantisch strijken",
+  "naakt in een slapende pose op de bank liggen", "met de broek op de enkels de deurbel beantwoorden",
+  "de hele nacht boeren laten", "in mijn slaap een bestelling plaatsen",
+  "achteruit in een winkelwagentje zitten", "doen alsof ik een brandweerman ben",
+  "mijn sokken opeten in een nachtmerrie", "in een vuilniszak naar een gala gaan",
+  "een banaan in mijn broekzak vergeten", "per ongeluk mijn oma op mute zetten",
+  "een kip leren highfiven", "met mijn billen tegen de kerkbank botsen",
+  "met twee linkerhanden een taart versieren", "een buitenaards wezen in de badkamer",
+  "een verdacht grote pot pindakaas", "een audiosysteem in de wc-pot",
+  "een knuffelbeer met ruzie", "een scheur in mijn netste broek",
+  "een hond die applaus verwacht", "een emmer vol afgekeurde bitterballen",
+  "een zwemshort met zakken vol zand", "een ongeopende liefdesbrief uit de jaren negentig",
+  "een op afstand bedienbare poffertjespan", "een overbodige operatie aan mijn ego",
+  "een vermiste wenkbrauw", "een op maat gemaakte neushaartrimmer",
+  "een pepermuntje met de smaak van knoflook", "een prijswinnende snurkende oom",
+  "een wekker met een existentiële crisis", "een hamster die DJ wil worden",
+  "een uiterst verdachte zak wasmiddel", "een ei met een paspoort",
+  "een lege doos met een emotionele bijsluiter", "een staande ovatie voor mijn toiletgang"
 ];
 
 const dareDecks = {
@@ -204,47 +228,12 @@ const dareDecks = {
     "Verzin een nieuw woord en geef er een overtuigende definitie van.",
     "Maak een korte toespraak aan je denkbeeldige fans.",
     "Bedenk een grappige naam voor een denkbeeldige cocktail zonder alcohol."
-  ],
-  intimacy: [
-    "Geef iemand naar keuze een oprecht compliment dat niet over uiterlijk gaat.",
-    "Beschrijf je ideale romantische date in dertig seconden.",
-    "Vertel welke eigenschap jij onweerstaanbaar charmant vindt.",
-    "Verzin een speelse openingszin en draag die voor.",
-    "Noem iets kleins waardoor jij je geliefd voelt.",
-    "Bedenk drie woorden waarmee je een ideale partner zou beschrijven.",
-    "Vertel welke vorm van aandacht jij het meest waardeert.",
-    "Schrijf in gedachten een lief briefje en lees het hardop voor.",
-    "Beschrijf het meest romantische fictieve filmscenario dat je kunt verzinnen.",
-    "Vraag iemand of een knuffel welkom is; respecteer het antwoord.",
-    "Geef een compliment aan iemand over diens persoonlijkheid.",
-    "Vertel welke muziek volgens jou de perfecte date-sfeer geeft.",
-    "Verzin een originele romantische verrassing zonder geld uit te geven.",
-    "Beschrijf een gebaar dat jou onmiddellijk op je gemak stelt.",
-    "Noem een eigenschap waardoor jij iemand snel vertrouwt.",
-    "Maak een korte, overdreven romantische liefdesverklaring aan een kussen.",
-    "Vertel wat jij een groene vlag in een relatie vindt.",
-    "Vertel hoe jij graag laat merken dat iemand belangrijk voor je is.",
-    "Beschrijf een ideaal moment samen zonder telefoons.",
-    "Noem iets dat je graag samen met een geliefde zou willen leren.",
-    "Vertel wat volgens jou een goede flirt speels én respectvol maakt.",
-    "Bedenk een leuke bijnaam voor iemand die jij heel lief vindt.",
-    "Vraag de groep welke complimenten zij graag ontvangen en deel jouw antwoord.",
-    "Vertel welke woorden jou het meest geruststellen.",
-    "Beschrijf een romantisch weekend zonder de bestemming te noemen.",
-    "Vertel welk klein gebaar jij nooit zou vergeten.",
-    "Noem een grens die jij belangrijk vindt bij flirten en daten.",
-    "Maak een denkbeeldige uitnodiging voor een gezellige avond samen.",
-    "Vertel wat volgens jou het verschil is tussen aandacht en echte verbinding.",
-    "Bedenk een romantisch gebaar dat voor iedereen comfortabel kan zijn.",
-    "Vertel welke hobby je graag met een partner zou delen.",
-    "Noem iets waar je iemand op een speelse manier mee zou willen verrassen."
   ]
 };
 
 const modes = {
-  classic: { label: "KaartKabaal", minimum: 2 },
-  dare: { label: "Dare or Drink", minimum: 2 },
-  intimacy: { label: "Dare or Drink Intimacy 18+", minimum: 2 }
+  classic: { label: "KaartKabaal", minimum: 2, roundLimits: [5, 10, 20, 30, 50, 100] },
+  dare: { label: "Dare or Drink", minimum: 2, roundLimits: [5, 10, 20, 30] }
 };
 
 function isMode(mode) {
@@ -259,30 +248,34 @@ function shuffle(items, random = Math.random) {
   return copy;
 }
 
-// Trek elke kaart een keer voordat de stapel opnieuw geschud wordt.
+// Schud pas opnieuw wanneer de volledige vragen- of opdrachtenstapel op is.
 function nextCard(room) {
-  const all = room.mode === "classic"
-    ? classicDecks.flatMap(deck => deck.prompts.map(text => ({text, category: deck.id, label: deck.label})))
-    : dareDecks[room.mode].map(text => ({text}));
+  const all = room.mode === "classic" ? classicPrompts : dareDecks[room.mode];
   if (!room.deck || !room.deck.length) {
     room.deck = shuffle(all);
-    if (room.deck.length > 1 && room.deck[room.deck.length - 1].text === room.prompt) {
+    if (room.deck.length > 1 && room.deck[room.deck.length - 1] === room.prompt) {
       [room.deck[0], room.deck[room.deck.length - 1]] = [room.deck[room.deck.length - 1], room.deck[0]];
     }
   }
   return room.deck.pop();
 }
-function dealHands(room, category) {
-  const deck = classicDecks.find(d => d.id === category);
-  const stack = shuffle(deck.answers);
-  // 7 unieke kaarten per speler; spreid ook dubbele kaarten over de tafel.
-  let offset = 0;
+function drawAnswer(room) {
+  if (!room.answerDeck.length) {
+    room.answerDeck = shuffle(room.answerDiscard);
+    room.answerDiscard = [];
+  }
+  // In-game kaarten worden nooit in de trek- of aflegstapel geplaatst.
+  if (!room.answerDeck.length) throw new Error("Onvoldoende antwoordkaarten");
+  return room.answerDeck.pop();
+}
+function dealHands(room) {
+  room.answerDeck = shuffle(classicAnswers);
+  room.answerDiscard = [];
   for (const player of room.players.values()) {
-    player.hand = Array.from({length: 7}, (_, i) => stack[(offset + i) % stack.length]);
-    offset = (offset + 7) % stack.length;
+    player.hand = Array.from({length: 5}, () => drawAnswer(room));
   }
 }
 function canVote(room, voter, chosen) {
   return Boolean(chosen && room.players.has(voter) && (room.players.size === 2 || chosen.playerId !== voter));
 }
-module.exports = { classicDecks, dareDecks, modes, isMode, shuffle, nextCard, dealHands, canVote };
+module.exports = { classicPrompts, classicAnswers, dareDecks, modes, isMode, shuffle, nextCard, drawAnswer, dealHands, canVote };
